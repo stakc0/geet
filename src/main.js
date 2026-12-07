@@ -30,9 +30,15 @@ app.innerHTML = `
 
     <section class="section void" id="void"><div class="void-marquee">${worldOrder}${worldOrder}</div><div class="void-center"><img src="/geet-logo.svg" alt="GEET globe logo" /><p>WELCOME TO THE<br /><strong>GEET WORLD ORDER</strong></p><a href="${X_URL}" target="_blank" rel="noreferrer">FOLLOW THE SIGNAL ↗</a></div><div class="void-footer"><span>$GEET</span><span>SOCIAL + MERCH INCOMING.</span><span>CA: ${CA}</span></div></section>
   </main>
-</div><div class="toast">CONTRACT COPIED</div>`
+</div><div class="video-modal" id="video-modal" role="dialog" aria-modal="true" aria-label="GEET video"><div class="video-backdrop" data-close-video></div><div class="video-card"><button class="video-close" data-close-video aria-label="Close video">×</button><video src="/geet-popup.mp4" autoplay muted loop playsinline controls></video><div class="video-label"><span>GEET WORLD ORDER</span><span>PLAYING NOW</span></div></div></div><div class="toast">CONTRACT COPIED</div>`
 
 document.querySelectorAll('[data-copy]').forEach((button) => button.addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(button.dataset.copy) } catch { return }
   const toast = document.querySelector('.toast'); toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 1500)
 }))
+
+const videoModal = document.querySelector('#video-modal')
+const closeVideo = () => { videoModal.classList.remove('open'); sessionStorage.setItem('geet-video-seen', '1') }
+if (!sessionStorage.getItem('geet-video-seen')) videoModal.classList.add('open')
+videoModal.querySelectorAll('[data-close-video]').forEach((element) => element.addEventListener('click', closeVideo))
+document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && videoModal.classList.contains('open')) closeVideo() })
