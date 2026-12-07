@@ -1,6 +1,6 @@
 import './style.css'
 
-const CA = 'J49ng4YBJZFScibYDexK8AFD93ybuy3ZoWggi11Bpump'
+const CA = 'CyTiPRoogW2nqZ6HuBEG1wTwej96hE2kPFBSy1D4pump'
 const X_URL = 'https://x.com/geet_sol'
 const worldOrder = '<span>GEET WORLD ORDER&nbsp; • &nbsp;</span>'.repeat(18)
 
